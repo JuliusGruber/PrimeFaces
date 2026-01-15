@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Student List - PrimeFaces Application</title>
+    <style>
+        .student-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .student-header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+        .student-header p {
+            margin: 5px 0 0 0;
+            opacity: 0.9;
+        }
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+    </style>
+</h:head>
+
+<h:body>
+    <div class="content-wrapper">
+        <div class="student-header">
+            <h1>Student Management System</h1>
+            <p>Total Students: #{studentBean.totalStudents}</p>
+        </div>
+
+        <h:form id="studentForm">
+            <p:dataTable id="studentTable"
+                         var="student"
+                         value="#{studentBean.students}"
+                         paginator="true"
+                         rows="5"
+                         rowsPerPageTemplate="5,10,15"
+                         paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                         currentPageReportTemplate="Showing {startRecord}-{endRecord} of {totalRecords}"
+                         selectionMode="single"
+                         selection="#{studentBean.selectedStudent}"
+                         rowKey="#{student.id}"
+                         stripedRows="true"
+                         tableStyle="min-width: 50rem">
+
+                <p:column headerText="ID" sortBy="#{student.id}" style="width: 80px">
+                    <h:outputText value="#{student.id}" />
+                </p:column>
+
+                <p:column headerText="First Name" sortBy="#{student.firstName}" filterBy="#{student.firstName}" filterMatchMode="contains">
+                    <h:outputText value="#{student.firstName}" />
+                </p:column>
+
+                <p:column headerText="Last Name" sortBy="#{student.lastName}" filterBy="#{student.lastName}" filterMatchMode="contains">
+                    <h:outputText value="#{student.lastName}" />
+                </p:column>
+
+                <p:column headerText="Email" sortBy="#{student.email}">
+                    <h:outputText value="#{student.email}" />
+                </p:column>
+
+                <p:column headerText="Major" sortBy="#{student.major}" filterBy="#{student.major}" filterMatchMode="contains">
+                    <h:outputText value="#{student.major}" />
+                </p:column>
+
+                <p:column headerText="Year" sortBy="#{student.year}" style="width: 80px">
+                    <p:tag value="Year #{student.year}" severity="#{student.year == 1 ? 'info' : student.year == 2 ? 'success' : student.year == 3 ? 'warn' : 'danger'}" />
+                </p:column>
+
+            </p:dataTable>
+        </h:form>
+    </div>
+</h:body>
+</html>
